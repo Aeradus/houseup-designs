@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>House'up, matchmaking voor woningen</title>
+<link rel="icon" href="../../reference/houseup-h.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#4D0E2A;--aub:#5E1234;--gold:#E8B810;--orange:#E98B2A;--pink:#C44D74;--pinkd:#A93A5F;--cream:#F8F1E7;--lilac:#F3E8ED;--yellow:#FDF3D0;--ink:#3A1323;--soft:#6B4A58;--gap:22px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 Nunito,sans-serif;color:var(--ink);background:var(--cream)}
+h1,h2,h3,button,.btn,.name,legend,.verdict,.brand{font-family:Poppins,sans-serif}
+h2{font-size:clamp(29px,4.2vw,46px);line-height:1.12;letter-spacing:-.02em;color:var(--deep);text-wrap:balance}
+h3{font-size:20px;line-height:1.3;color:var(--deep)}
+input{font:inherit;color:inherit}button{color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pinkd);outline-offset:3px}
+.hero :focus-visible,.dark :focus-visible,.top :focus-visible,.end :focus-visible{outline-color:#fff;box-shadow:0 0 0 7px var(--deep)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+section.pad{padding:72px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 20px;border:0;border-radius:12px;font-weight:600;font-size:16px;line-height:1.25;text-decoration:none;text-align:center}
+.b-aub{background:var(--deep);color:#fff}.b-lil{background:var(--lilac);color:var(--deep)}.say .b-aub,.end .b-aub{color:var(--gold)}.b-gold{background:var(--gold);color:var(--deep)}
+.btn:hover{filter:brightness(1.08)}
+.link{background:none;border:0;padding:10px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--deep)}
+
+.top{background:var(--deep);color:#fff}
+.top .in{display:flex;align-items:center;gap:26px;height:60px;max-width:1240px;margin:auto;padding:0 20px}
+.brand{font-weight:700;font-size:21px;display:flex;align-items:center;gap:4px;text-decoration:none}
+.brand img{width:40px;height:40px}.brand i{color:var(--gold);font-style:normal}
+.tag{opacity:.85;font-size:15px;margin-right:auto}
+.top nav{display:flex;gap:24px;margin-left:auto}.top nav a{text-decoration:none;font-weight:700;padding:10px 0}.top nav a:hover{text-decoration:underline}
+
+/* Het toneel: links goud, rechts aubergine, de match op de naad */
+.hero{background:linear-gradient(90deg,var(--gold) 50%,var(--aub) 50%)}
+.stage{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;max-width:1240px;margin:auto;padding:24px 16px 36px}
+h1{display:contents}
+h1 span{display:block;font-weight:700;font-size:clamp(39px,11.4vw,54px);line-height:1;letter-spacing:-.035em}
+h1 b{display:block;font-weight:700}
+.s{color:var(--deep)}.o{color:#fff}
+.say{margin-top:12px;font-size:16px;line-height:1.4;font-weight:600;display:flex;flex-direction:column;gap:14px}
+.say .btn{margin-top:auto;padding:10px 8px}
+.both{grid-column:1/-1;justify-self:center;margin:16px 0;background:var(--cream);color:var(--deep);border:0;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:600;font-size:15px}
+.both u{text-underline-offset:3px}
+.play{grid-column:1/-1}
+.pair{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto repeat(4,auto) auto;column-gap:var(--gap);transition:column-gap .35s cubic-bezier(.2,.8,.2,1)}
+.pair.fit{--gap:0px}
+.card{display:grid;grid-row:1/-1;grid-template-rows:subgrid;background:#fff;color:var(--ink);border-radius:18px;min-width:0;transition:border-radius .35s}
+.fit .card:first-child{border-radius:18px 0 0 18px}.fit .card:last-child{border-radius:0 18px 18px 0}
+.pic{height:112px;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;overflow:hidden}
+.pic svg{width:100%;height:100%;display:block}
+.who{font-weight:800;font-size:13px;margin:12px 14px 0;color:#7A5A00}.home .who{color:var(--pinkd)}
+.name{font-weight:600;font-size:18px;line-height:1.2;margin:0 14px;color:var(--deep)}
+.bio{font-size:14.5px;line-height:1.38;margin:6px 14px 12px;color:var(--soft)}
+.row{position:relative;margin:0 0 6px;padding:7px 14px;min-height:49px;font-size:14px;line-height:1.2;font-weight:700;background:var(--yellow)}
+.home .row{background:var(--lilac);padding-left:20px}
+.row small{display:block;font-size:12.5px;font-weight:600;color:var(--soft)}
+.knot{position:absolute;z-index:1;top:50%;left:calc(var(--gap)/-2);width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;display:grid;place-items:center;background:var(--pink);transition:left .35s}
+.knot svg{width:13px;fill:#fff}
+.no .knot{background:var(--cream);border:2px dashed #9A7B88}.no .knot svg{display:none}
+.swap{margin:6px 10px 34px;min-height:44px;border-radius:10px;border:2px solid var(--gold);background:#fff;font-weight:600;font-size:14px;padding:4px}
+.home .swap{border-color:var(--aub)}.swap:hover{background:var(--yellow)}.home .swap:hover{background:var(--lilac)}
+.verdict{position:relative;z-index:2;width:max-content;max-width:94%;margin:-24px auto 0;padding:11px 20px;border-radius:14px;background:var(--cream);color:var(--deep);border:2px solid var(--pink);font-weight:600;font-size:15px;line-height:1.3;text-align:center}
+.verdict.yes{background:var(--pinkd);border-color:var(--pinkd);color:#fff;font-size:18px}
+.after{margin:12px auto 0;width:max-content;max-width:100%;background:var(--cream);color:var(--ink);border-radius:10px;padding:7px 14px;font-size:14px;line-height:1.4;text-align:center}
+
+/* Eerlijk + route */
+.honest{display:grid;gap:18px}.honest p{max-width:60ch;font-size:18px}
+.route{list-style:none;padding:0;margin-top:44px;display:grid;gap:14px}
+.route li{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden}
+.route h3{grid-column:1/-1;background:#fff;text-align:center;padding:12px}
+.route p{padding:14px;font-size:15.5px;line-height:1.45}
+.route p b{display:block;font-size:13px}
+.route p:nth-of-type(1){background:var(--gold);color:var(--deep)}.route p:nth-of-type(2){background:var(--aub);color:#fff}
+
+/* Jouw kant */
+.you{background:#fff}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:28px 0 0;max-width:560px}
+.tabs button{min-height:52px;border:2px solid #DCC8D0;border-radius:12px;background:#fff;font-weight:600;font-size:15px;padding:6px}
+.tabs [aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.tabs #t-zoek[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.panel{display:grid;gap:32px;padding-top:30px}.panel[hidden]{display:none}
+label.q,legend{display:block;font-family:Poppins;font-weight:600;color:var(--deep);margin-bottom:8px;padding:0}
+input[type=text]{width:100%;min-height:52px;border:2px solid #92707F;border-radius:12px;padding:8px 14px;background:#fff}
+fieldset{border:0;padding:0;margin-top:22px;min-width:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:block;padding:10px 14px;border:2px solid #DCC8D0;border-radius:10px;font-weight:700;font-size:15px}
+.opts input:checked+span{background:var(--yellow);border-color:#B28A00}
+.opts input:focus-visible+span{outline:3px solid var(--pinkd);outline-offset:2px}
+.check{display:flex;gap:8px}.check input{flex:1;min-width:0}
+.hint{font-size:15px;color:var(--soft);margin-top:10px}.hint button{padding:6px 0;margin-right:16px;font-size:15px}
+.err{color:#A3172F;font-weight:700;margin-top:8px}
+.act{margin-top:24px;display:grid;gap:10px;justify-items:start}
+.act small{font-size:15px;color:var(--soft);max-width:48ch}
+.mine{align-self:start;border-radius:18px;background:var(--yellow);padding-bottom:18px;max-width:420px;width:100%;overflow:hidden}
+.mine .pic{height:150px;border-radius:0}.mine .name{font-size:23px;overflow-wrap:anywhere}.mine .bio{font-size:17px;margin-bottom:0;color:var(--ink)}
+.res{border-radius:18px;background:var(--lilac);padding:24px;align-self:start}
+.res .lab{font-weight:800;font-size:14px;color:var(--pinkd)}
+.res h3{font-size:25px;margin:4px 0 10px}
+.pins{display:flex;gap:10px;margin:0 0 14px}.pins svg{width:38px;height:46px}
+.res dl{display:grid;gap:0;margin:14px 0}.res dl div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #D9BFCB;padding:9px 0}.res dd{margin:0;font-weight:800;text-align:right}
+.duo{display:grid;grid-template-columns:1fr 1fr;position:relative;align-self:start}
+.duo>div{padding:20px 18px 24px;font-size:15.5px;line-height:1.4}.duo>div:first-child{background:var(--aub);color:#fff;border-radius:18px 0 0 18px}.duo>div:last-of-type{background:var(--gold);color:var(--deep);border-radius:0 18px 18px 0;padding-left:24px}
+.duo b{display:block;font-family:Poppins;font-weight:600;font-size:19px;line-height:1.25;margin-bottom:8px}
+.duo .knot{left:50%;width:34px;height:34px;margin:-17px}.duo .knot svg{width:18px}
+
+.dark{background:var(--deep);color:#fff}.dark h2{color:#fff}
+.sober{display:grid;gap:36px}.sober p{font-size:18px;max-width:46ch;margin-top:18px}
+details{border-top:1px solid #8B5068}details:last-child{border-bottom:1px solid #8B5068}
+summary{cursor:pointer;font:600 17px/1.35 Poppins,sans-serif;padding:16px 32px 16px 0;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:25px;color:var(--gold)}details[open] summary::after{content:"–"}
+details p{font-size:16.5px!important;margin:0 0 18px!important;max-width:60ch!important}
+.end{background:linear-gradient(90deg,var(--gold) 50%,var(--aub) 50%)}
+.end h2{grid-column:1/-1;justify-self:center;background:var(--cream);padding:14px 22px;border-radius:0 0 16px 16px;text-align:center;font-size:clamp(23px,3.2vw,34px)}
+.end .wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:30px;padding:0 16px 48px}
+.end .btn{width:100%;max-width:300px;padding:12px 8px}.end .btn:first-of-type{justify-self:end}
+footer{background:var(--deep);color:#fff;padding:26px 0;font-size:15px;border-top:1px solid #8B5068}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}footer .brand{margin-right:auto}footer a{padding:8px 0}
+
+@media(max-width:759px){.top nav .x{display:none}.top .in{gap:12px;padding:0 16px 0 8px}.tag{font-size:13px;line-height:1.2;max-width:95px}
+ .say .btn,.end .btn{min-height:60px}
+ #p-heb{gap:14px}#p-heb>div:first-child{display:contents}#res{order:1}#p-heb .act{order:2;margin-top:10px}}
+@media(min-width:760px){
+ section.pad{padding:104px 0}
+ .honest{grid-template-columns:5fr 6fr;gap:56px}
+ .route li{grid-template-columns:1fr 210px 1fr;align-items:stretch}
+ .route h3{grid-column:2;grid-row:1;display:grid;place-items:center;padding:14px}
+ .route p{padding:20px 24px;grid-row:1;font-size:17px}.route p:nth-of-type(1){grid-column:1}.route p:nth-of-type(2){grid-column:3}
+ .panel{grid-template-columns:6fr 5fr;gap:64px}
+ .sober{grid-template-columns:1fr 1fr;gap:72px}
+}
+@media(min-width:1080px){
+ .stage{grid-template-columns:1fr 306px 306px 1fr;column-gap:0;padding:38px 20px 34px;grid-template-rows:auto 1fr auto}
+ h1 span{font-size:76px}
+ h1 .s{grid-area:1/1}h1 .o{grid-area:1/4}
+ .o{padding-left:40px}.s{padding-right:30px}
+ .say{font-size:19px;margin-top:22px;gap:24px}.say .btn{margin-top:0;align-self:flex-start;padding:12px 22px;font-size:17px;min-height:56px}
+ .say.s{grid-area:2/1}.say.o{grid-area:2/4}
+ .play{grid-area:1/2/4/4}
+ .both{grid-area:3/1/4/2;justify-self:start;margin:0;text-align:left;max-width:235px}
+ .pic{height:158px}.who{margin:12px 20px 0}.name{font-size:21px;margin:0 20px}.bio{font-size:16px;margin:5px 20px 14px}
+ .row{font-size:15.5px;padding:7px 20px}.home .row{padding-left:26px}.swap{margin:6px 20px 36px;font-size:15px}
+ .verdict.yes{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <a class="brand" href="#top"><img src="../../reference/houseup-h.png" alt=""><span>House<i>'</i>up</span></a>
+ <span class="tag">matchmaking voor woningen</span>
+ <nav aria-label="Hoofdmenu"><a class="x" href="#jij">Zoeken</a><a class="x" href="#route">Zo werkt het</a><a href="#jij">Inloggen</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="stage">
+ <h1><span class="s"><b>Mens </b><b>zoekt </b><b>huis, </b></span><span class="o"><b>huis </b><b>zoekt </b><b>mens</b></span></h1>
+ <div class="say s"><p>Vind een thuis vóórdat het te koop staat.</p><button class="btn b-aub" data-go="zoek">Ik zoek een woning</button></div>
+ <div class="say o"><p>Kijk wie jouw huis zoekt. Verkopen hoeft niet.</p><button class="btn b-lil" data-go="heb">Ik heb een woning</button></div>
+ <button class="both" data-go="allebei">Jij bent allebei? <u>Begin hier</u></button>
+ <div class="play" role="group" aria-label="Voorbeeld: leg een zoeker naast een huis">
+  <div class="pair" id="pair">
+   <article class="card" id="cs"></article>
+   <article class="card home" id="ch"></article>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <p class="after" id="after"></p>
+ </div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+ <div class="honest">
+  <h2>Een match is een goed begin, geen belofte</h2>
+  <div><p>De kaartjes hierboven zijn een spel. Op House'up springt er geen scherm open met ‘Het is een match!’. Wat wel gebeurt: zoekers en huizen worden zichtbaar voor elkaar, vóór de verkoop. De eerste stap zetten mensen zelf.</p></div>
+ </div>
+ <ol class="route" id="route">
+  <li><h3>Gezien worden</h3><p><b>Zoeker</b>Zet een gouden pin in de buurt waar je wilt wonen.</p><p><b>Eigenaar</b>Kijk wie er zoekt, of laat je huis alvast zien.</p></li>
+  <li><h3>Interesse tonen</h3><p><b>Zoeker</b>Volg een huis of zet je op de wachtlijst.</p><p><b>Eigenaar</b>Zie wie je huis volgt. Je hoeft niets te doen.</p></li>
+  <li><h3>Kennismaken</h3><p><b>Zoeker</b>Stuur een bericht, zodra het huis verder is dan ‘interesse meten’ of ‘op termijn’.</p><p><b>Eigenaar</b>Jij kiest wie je antwoordt, en wie er komt kijken.</p></li>
+  <li><h3>Verder, of niet</h3><p><b>Zoeker</b>Doe een bod, of zoek rustig door.</p><p><b>Eigenaar</b>Verkoop met een makelaar naar keuze of via de notaris. Of blijf lekker wonen.</p></li>
+ </ol>
+</div></section>
+
+<section class="pad you" id="jij"><div class="wrap">
+ <h2>En wie ben jij?</h2>
+ <div class="tabs" role="tablist" aria-label="Kies je situatie">
+  <button role="tab" id="t-zoek" aria-controls="p-zoek">Ik zoek</button>
+  <button role="tab" id="t-heb" aria-controls="p-heb">Ik heb</button>
+  <button role="tab" id="t-allebei" aria-controls="p-allebei">Allebei</button>
+ </div>
+
+ <div class="panel" role="tabpanel" id="p-zoek" aria-labelledby="t-zoek">
+  <form id="f-zoek">
+   <label class="q" for="plek">Waar wil je wonen?</label>
+   <input type="text" id="plek" maxlength="40" autocomplete="address-level2" placeholder="Bijvoorbeeld Dordrecht">
+   <fieldset><legend>Hoeveel ruimte?</legend><div class="opts" data-n="ruimte" data-o="1 slaapkamer|2 slaapkamers|3 slaapkamers|4 of meer"></div></fieldset>
+   <fieldset><legend>Naar buiten?</legend><div class="opts" data-n="buiten" data-o="een tuin|een balkon|liefst een park dichtbij"></div></fieldset>
+   <fieldset><legend>Haast?</legend><div class="opts" data-n="haast" data-o="Geen haast|Binnen een jaar|Zo snel mogelijk"></div></fieldset>
+  </form>
+  <div>
+   <div class="mine" aria-live="polite"><div class="pic" id="minepic"></div><p class="who">Zo begint jouw profiel</p><p class="name" id="minename"></p><p class="bio" id="minebio"></p></div>
+   <div class="act"><button class="btn b-gold" data-demo>Maak mijn zoekersprofiel</button><small>Eigenaren in jouw zoekgebied zien dan dat jij er zoekt. Nu gratis.</small><p class="demo" role="status"></p></div>
+  </div>
+ </div>
+
+ <div class="panel" role="tabpanel" id="p-heb" aria-labelledby="t-heb" hidden>
+  <div>
+   <form id="f-heb" novalidate>
+    <label class="q" for="pc">Wie zoekt er rond jouw huis?</label>
+    <div class="check"><input type="text" id="pc" autocomplete="postal-code" maxlength="7" placeholder="Jouw postcode" aria-describedby="pcerr"><button class="btn b-aub">Bekijk</button></div>
+    <p class="err" id="pcerr" role="alert"></p>
+   </form>
+   <p class="hint">Je hebt geen account nodig. Probeer een voorbeeld:<br><button class="link" data-pc="3311 AB">3311 AB</button><button class="link" data-pc="9999 XX">9999 XX, een stille buurt</button></p>
+   <div class="act"><button class="btn b-aub" data-demo>Laat mijn huis alvast zien</button><small>Duurt ongeveer twee minuten. Een zichtbaar huis toont ook straat en huisnummer. Je kunt het op elk moment verbergen.</small><p class="demo" role="status"></p></div>
+  </div>
+  <div class="res" id="res" aria-live="polite"></div>
+ </div>
+
+ <div class="panel" role="tabpanel" id="p-allebei" aria-labelledby="t-allebei" hidden>
+  <div>
+   <h3 style="font-size:25px">Jij hebt een huis én je zoekt er een</h3>
+   <p style="margin-top:12px;max-width:52ch">Dan wil je niet verkopen voordat je weet waar je heen gaat. Zet je huis op ‘Wacht op doorstroom’ en maak met hetzelfde account een zoekersprofiel. Soms blijkt de oplossing een woningruil.</p>
+   <div class="act"><button class="btn b-aub" data-go="heb">Eerst kijken wie mijn huis zoekt</button><button class="link" data-go="zoek">Liever eerst mijn zoekersprofiel</button></div>
+  </div>
+  <div class="duo"><div><b>Jouw huis</b>Wacht op doorstroom. Pas te koop als jij iets gevonden hebt.</div><div><b>Jij</b>Zoeker met een gouden pin, daar waar jij naartoe wilt.</div><span class="knot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg></span></div>
+ </div>
+</div></section>
+
+<section class="pad dark"><div class="wrap sober">
+ <div><h2>Verliefd worden mag, tekenen doe je nuchter</h2>
+ <p>Een huis is waarschijnlijk de grootste aankoop van je leven. Daarom begint House'up vroeg, als er nog tijd is om te twijfelen, te vergelijken en nee te zeggen.</p>
+ <p>Alles mag, niets hoeft.</p></div>
+ <div>
+  <details open><summary>Wie ziet mijn adres?</summary><p>Alleen kijken wie er zoekt? Dan staat je huis nergens. Laat je je huis zien, dan staan straat en huisnummer op de pagina, ook voor bezoekers zonder account. Met één schakelaar verberg je het weer.</p></details>
+  <details><summary>Wat kost het?</summary><p>House'up is nu gratis voor zoekers en eigenaren. Later komen er misschien betaalde extra's bij.</p></details>
+  <details><summary>Zit ik ergens aan vast?</summary><p>Nee. Kijken, je huis laten zien en antwoorden verplichten je niet tot verkopen of kopen.</p></details>
+  <details><summary>Ik heb al een makelaar. Kan dit ernaast?</summary><p>Ja. House'up is dan een extra etalage. En wie nog geen makelaar heeft, kan er later altijd één kiezen.</p></details>
+  <details><summary>Wat als er in mijn buurt nog niemand zoekt?</summary><p>Dan zeggen we dat eerlijk. House'up is jong en sommige buurten zijn nog stil.</p></details>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap"><h2>Wie zet de eerste stap?</h2>
+ <button class="btn b-aub" data-go="zoek">Ik zoek een woning</button><button class="btn b-lil" data-go="heb">Ik heb een woning</button></div></section>
+</main>
+<footer><div class="wrap"><span class="brand"><span>House<i>'</i>up</span></span><a href="#route">Zo werkt het</a><a href="#jij">Begin</a><span>matchmaking voor woningen</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const HEART=$('.duo .knot').innerHTML;
+const svg=(bg,x)=>`<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="${bg}" d="M0 0h300v170H0z"/>${x}</svg>`;
+// Borstbeeld: c = midden, k = schaal
+const bust=(c,k,skin,hair,top,style)=>{
+ const back={long:`<path d="M-31-4a31 31 0 0 1 62 0v44h-62z"/>`,curly:[[-25,-8],[-18,-25],[0,-32],[18,-25],[25,-8],[-27,8],[27,8]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="15"/>`).join(''),bun:`<circle cy="-36" r="13"/><circle cy="-3" r="29"/>`}[style]||'';
+ const front={long:`<path d="M-27-2c2-34 52-34 54 0-18-2-30-8-36-17-3 9-9 15-18 17z"/>`,curly:`<path d="M-26-6c4-26 48-26 52 0-14-9-38-9-52 0z"/>`,bun:`<path d="M-27-2c2-32 52-32 54 0-12-16-42-16-54 0z"/>`,short:`<path d="M-28 0c-5-42 60-44 56 0-4-5-5-9-6-13-16 3-32 1-40-4-3 5-6 11-10 17z"/>`,grey:`<path d="M-27 4c-6-14-1-24 5-27-1 9-2 18-5 27zM27 4c6-14 1-24-5-27 1 9 2 18 5 27z"/><path d="M-25 6c2 32 48 32 50 0-7 8-14 5-25 5s-18 3-25-5z"/>`}[style];
+ const eyes=style=='grey'?`<g fill="none" stroke="#3A1323" stroke-width="2"><circle cx="-10" r="7.5"/><circle cx="10" r="7.5"/><path d="M-2.500h5"/></g>`.replace('M-2.500h5','M-2.5 0h5'):'';
+ return `<g transform="translate(${c} ${170-88*k}) scale(${k})"><g fill="${hair}">${back}</g><path fill="${skin}" d="M-10 18h20v30h-20z"/><path fill="${top}" d="M-52 100c0-44 18-58 42-60 5 9 15 9 20 0 24 2 42 16 42 60z"/><circle r="26" fill="${skin}"/><g fill="${hair}">${front}</g>${eyes}<g fill="#3A1323"><circle cx="-10" r="2.4"/><circle cx="10" r="2.4"/></g><path d="M-7 ${style=='grey'?15:11}q7 6 14 0" fill="none" stroke="${style=='grey'?'#fff':'#3A1323'}" stroke-width="2.4" stroke-linecap="round"/></g>`};
+const win=(x,y,w,h,f='#FBE7A6')=>`<path fill="${f}" stroke="#fff" stroke-width="4" d="M${x} ${y}h${w}v${h}h${-w}zM${x+w/2} ${y}v${h}"/>`;
+const door=(x,y,w,h,f)=>`<path fill="${f}" d="M${x} ${y}h${w}v${h}h${-w}z"/><circle cx="${x+w-6}" cy="${y+h/2}" r="2.200" fill="#E8B810"/>`;
+const ground=f=>`<path fill="${f}" d="M0 156h300v14H0z"/>`;
+const room=`<path fill="#F5D86B" d="M70 170V84a80 80 0 0 1 160 0v86z"/>`;
+
+const seekers=[
+ {n:'Noor en Sam',b:'Twee fietsen, één kleuter. Willen een straat waar je buiten kunt spelen.',plek:'Dordrecht',ruimte:'3 slaapkamers',buiten:'Een tuin',moment:'Binnen een jaar',beds:3,tuin:1,tempo:1,
+  p:svg('#FBE7A6',room+bust(108,1,'#8D5A3C','#2B1620','#4D0E2A','curly')+bust(186,1.06,'#F0C6A4','#8A4B22','#E98B2A','short')+bust(148,.6,'#C98F6B','#3A1F1A','#fff','short'))},
+ {n:'Wim, 68',b:'Trap op gaat prima, trap af steeds minder. Neemt zijn platencollectie mee.',plek:'Dordrecht',ruimte:'Gelijkvloers',buiten:'Balkon of tuin',moment:'Geen haast',flat:1,beds:1,tempo:0,
+  p:svg('#FBE7A6',room+bust(150,1.25,'#EFC3A2','#B9AEB2','#5E1234','grey'))},
+ {n:'Yasmina',b:'Eerste eigen plek. Kookt graag en vaak voor te veel mensen.',plek:'Utrecht',ruimte:'1 slaapkamer',buiten:'Balkon of tuin',moment:'Zo snel mogelijk',beds:1,tempo:2,
+  p:svg('#FBE7A6',room+bust(150,1.25,'#C68A62','#2B1620','#C44D74','long'))},
+ {n:'Familie De Wilde',b:'Drie kinderen, één badkamer. Dat laatste mag anders.',plek:'Utrecht',ruimte:'4 slaapkamers',buiten:'Een tuin',moment:'Binnen een jaar',beds:4,tuin:1,tempo:1,
+  p:svg('#FBE7A6',room+bust(110,1,'#F0C6A4','#C9792B','#5E1234','bun')+bust(192,1.04,'#F0C6A4','#3A1F1A','#fff','short')+bust(136,.56,'#F0C6A4','#C9792B','#E98B2A','long')+bust(171,.5,'#F0C6A4','#3A1F1A','#C44D74','short'))}
+];
+const homes=[
+ {n:'Het hoekhuis',b:'Bouwjaar 1932, kraakt op de trap. Hoopt dat de perenboom mag blijven.',plek:'Dordrecht',ruimte:'3 slaapkamers',buiten:'Tuin met perenboom',moment:'Op termijn',beds:3,tuin:1,klaar:1,
+  p:svg('#E2C9D5',ground('#7E9A63')+`<path fill="#A8483E" d="M70 72h130v86H70z"/><path fill="#5E1234" d="M56 76l34-52h90l34 52z"/><path fill="#5E1234" d="M168 22h14v22h-14z"/>`+win(86,90,42,32)+win(116,42,36,24)+door(152,98,30,60,'#4D0E2A')+`<path fill="#6B4230" d="M236 100h8v58h-8z"/><circle cx="240" cy="88" r="30" fill="#6F8F55"/><path fill="#E8D25A" d="M227 78c3 0 3 5 5 9 3 8-13 8-10 0 2-4 2-9 5-9zM248 68c3 0 3 5 5 9 3 8-13 8-10 0 2-4 2-9 5-9zM251 92c3 0 3 5 5 9 3 8-13 8-10 0 2-4 2-9 5-9z"/>`)},
+ {n:'Het appartement',b:'Zon tot negen uur ’s avonds. De lift doet het altijd, op één keer na.',plek:'Dordrecht',ruimte:'Gelijkvloers, met lift',buiten:'Balkon op het westen',moment:'Interesse meten',beds:2,flat:1,klaar:0,
+  p:svg('#F3D9C4',`<circle cx="238" cy="50" r="22" fill="#E98B2A"/>`+ground('#B08A9A')+`<path fill="#5E1234" d="M84 14h122v144H84z"/>`+[26,70,114].map((y,i)=>win(98,y,34,26,i==1?'#E8B810':'#FBE7A6')+win(152,y,40,26,i==1?'#E8B810':'#FBE7A6')+`<path fill="none" stroke="#fff" stroke-width="3" d="M146 ${y+18}h66v16h-66zM158 ${y+18}v16M170 ${y+18}v16M182 ${y+18}v16M194 ${y+18}v16"/>`).join(''))},
+ {n:'De bovenwoning',b:'Smal, hoog en gezellig. Verwacht van je dat je je bank kunt loslaten.',plek:'Utrecht',ruimte:'2 slaapkamers',buiten:'Klein dakterras',moment:'Binnenkort te koop',beds:2,klaar:2,
+  p:svg('#D9DDE8',ground('#8A6B78')+`<path fill="#B98A6A" d="M48 60h66v98H48z"/><path fill="#8F5B6E" d="M190 50h66v108h-66z"/><path fill="#4D0E2A" d="M112 40h14V26h12V14h28v12h12v14h12v118h-78z"/>`+win(134,34,34,24)+win(122,72,24,34)+win(158,72,24,34)+door(122,118,22,40,'#E8B810')+win(156,120,26,24)+win(62,78,38,26,'#F3E8ED')+win(204,72,38,26,'#F3E8ED'))},
+ {n:'Het gezinshuis',b:'Te groot geworden voor twee. Laat pas los als de bewoners iets kleiners vinden.',plek:'Utrecht',ruimte:'4 slaapkamers',buiten:'Diepe achtertuin',moment:'Wacht op doorstroom',beds:4,tuin:1,klaar:1,
+  p:svg('#DCE3D2',ground('#7E9A63')+`<path fill="#F8F1E7" d="M62 78h176v80H62z"/><path fill="#8E3A35" d="M46 80l28-50h152l28 50z"/>`+win(92,44,30,24)+win(178,44,30,24)+win(80,94,48,32)+win(174,94,48,32)+door(136,98,28,60,'#5E1234'))}
+];
+// Past het? Per eigenschap één simpele regel.
+const fits=(s,h)=>({plek:s.plek==h.plek,ruimte:(!s.flat||!!h.flat)&&h.beds>=s.beds,buiten:!s.tuin||!!h.tuin,moment:h.klaar>=s.tempo});
+const LAB={plek:'Plek',ruimte:'Ruimte',buiten:'Buiten',moment:'Moment'};
+console.assert(seekers.every((s,i)=>Object.values(fits(s,homes[i])).every(Boolean)),'elke zoeker hoort minstens één passend huis te hebben');
+let si=0,hi=0;
+function draw(){
+ const s=seekers[si],h=homes[hi],f=fits(s,h),keys=Object.keys(LAB),miss=keys.filter(k=>!f[k]);
+ const card=(d,who,home,btn)=>`<div class="pic">${d.p}</div><p class="who">${who}</p><p class="name">${d.n}</p><p class="bio">${d.b}</p>`+keys.map(k=>`<p class="row ${f[k]?'':'no'}"><small>${LAB[k]}</small>${d[k]}${home?`<span class="knot">${HEART}</span>`:''}</p>`).join('')+`<button class="swap">${btn}</button>`;
+ $('#cs').innerHTML=card(s,'Zoeker, voorbeeld',0,'Andere zoeker');
+ $('#ch').innerHTML=card(h,'Huis, voorbeeld',1,'Ander huis');
+ $('#pair').classList.toggle('fit',!miss.length);
+ const v=$('#verdict');v.classList.toggle('yes',!miss.length);
+ v.textContent=!miss.length?'Dit kan een match zijn':miss.length==1?`Bijna. Alleen ${{plek:'de plek',ruimte:'de ruimte',buiten:'het buiten',moment:'het moment'}[miss[0]]} past nog niet`:miss.length==4?'Leuke mensen, leuk huis, niet samen':'Dit wordt ’m niet. Geeft niets';
+ $('#after').textContent=!miss.length?'Op papier. De rest merk je pas aan de keukentafel.':'Wissel een kaart en probeer het nog eens.';
+ $('#cs .swap').onclick=()=>turn('cs');$('#ch .swap').onclick=()=>turn('ch');
+}
+function turn(id){
+ if(id=='cs')si=(si+1)%4;else hi=(hi+1)%4;
+ draw();$(`#${id} .swap`).focus({preventScroll:true});
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$(`#${id} .pic svg`).animate([{transform:`translateX(${id=='cs'?-40:40}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+}
+draw();
+
+// Tabs
+const T=['zoek','heb','allebei'];
+function tab(n){T.forEach(t=>{const on=t==n,b=$('#t-'+t);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#p-'+t).hidden=!on})}
+T.forEach((t,i)=>{const b=$('#t-'+t);b.onclick=()=>tab(t);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:2}[e.key];if(d){const n=T[(i+d)%3];tab(n);$('#t-'+n).focus()}}});
+$$('[data-go]').forEach(b=>b.onclick=()=>{const n=b.dataset.go;tab(n);$('#jij').scrollIntoView();({zoek:$('#plek'),heb:$('#pc'),allebei:$('#t-allebei')})[n].focus({preventScroll:true})});
+tab('zoek');
+
+// Eigen kaartje
+$$('.opts').forEach(o=>o.innerHTML=o.dataset.o.split('|').map((v,i)=>`<label><input type="radio" name="${o.dataset.n}" value="${v}" ${i==(o.dataset.n=='ruimte'?1:0)?'checked':''}><span>${v[0].toUpperCase()+v.slice(1)}</span></label>`).join(''));
+function mine(){const d=new FormData($('#f-zoek')),p=$('#plek').value.trim();
+ $('#minename').textContent=p?`Zoeker in ${p}`:'Zoeker in…';
+ const r=d.get('ruimte');
+ $('#minebio').textContent=`${r=='4 of meer'?'4 of meer slaapkamers':r}, ${d.get('buiten')}. ${d.get('haast')}.`}
+$('#f-zoek').oninput=mine;$('#f-zoek').onsubmit=e=>e.preventDefault();mine();
+const PIN='<path fill="#E8B810" stroke="#4D0E2A" stroke-width="2.500" d="M20 46C8 31 3 25 3 17a17 17 0 0 1 34 0c0 8-5 14-17 29z"/><circle cx="20" cy="17" r="6" fill="#4D0E2A"/>';
+$('#minepic').innerHTML=svg('#FBE7A6',`<g fill="none" stroke="#fff" stroke-width="12"><path d="M-10 130C70 100 90 60 310 70M90-10c10 70 50 110 40 190M220-10c-20 60 10 120 30 190"/></g><circle cx="150" cy="122" r="44" fill="#E8B810" opacity=".3"/><g transform="translate(128 72) scale(1.100)">${PIN}</g>`);
+
+// Vraagcheck met voorbeelddata: alleen 3311 heeft zoekers, de rest is stil
+const pin=`<svg viewBox="0 0 40 48" aria-hidden="true">${PIN}</svg>`;
+$('#res').innerHTML='<h3>Eerst kijken, dan pas beslissen</h3><p>Vul je postcode in. Je ziet hoeveel mensen er rond je huis zoeken, met welk budget ongeveer, en wie openstaat voor ruil.</p>';
+$('#f-heb').onsubmit=e=>{e.preventDefault();
+ const v=$('#pc').value.trim().toUpperCase(),m=/^([1-9]\d{3})\s?([A-Z]{2})?$/.exec(v),bad=!m;
+ $('#pcerr').textContent=bad?'Dat lijkt geen postcode. Probeer het zo: 3311 AB':'';$('#pc').setAttribute('aria-invalid',bad);if(bad)return;
+ $('#res').innerHTML=m[1]=='3311'?`<p class="lab">Voorbeeld, geen echte cijfers</p><h3>3 mensen zoeken rond ${m[1]}</h3><div class="pins">${pin.repeat(3)}</div><dl><div><dt>Budget, afgerond</dt><dd>€&nbsp;350.000 tot €&nbsp;450.000</dd></div><div><dt>Open voor woningruil</dt><dd>1 van de 3</dd></div></dl><p>Nieuwsgierig wie? Laat je huis alvast zien, dan kunnen zij het vinden.</p>`
+ :`<p class="lab">Voorbeeld, geen echte cijfers</p><h3>Nog geen zoekers in jouw buurt</h3><p>Rond ${m[1]} is het nog stil. Dat zegt iets over hoe jong House'up is, niet over je huis.</p><p style="margin-top:10px">Je kunt je huis alvast laten zien, zodat de eerste zoeker het vindt. Of kijk later nog eens. Allebei prima.</p>`};
+$$('[data-pc]').forEach(b=>b.onclick=()=>{$('#pc').value=b.dataset.pc;$('#f-heb').requestSubmit()});
+$$('[data-demo]').forEach(b=>b.onclick=()=>b.parentNode.querySelector('.demo').textContent='Hier begint het aanmelden, met alles wat je al invulde. (Dit is een ontwerp.)');
+</script>
+</body></html>

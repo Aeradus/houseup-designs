@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>House'up landing page designs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--aub:#4D0E2A;--gold:#E8B810;--pink:#C44D74;--cream:#F8F1E7;--lilac:#F3E8ED;--soft:#6b4a5a}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--cream);color:var(--aub);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.pts{font-family:Poppins,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px}
+p{margin:0;max-width:66ch}img{display:block;width:100%;height:auto}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+header{background:var(--aub);color:#fff;padding:44px 0 0}
+header p{margin:14px 0 26px;color:#f3dfe7}
+.hero{display:grid;grid-template-columns:minmax(0,3.27fr) minmax(0,1fr);gap:14px;align-items:end}
+.hero img{border-radius:14px 14px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+button{font-size:15px;font-weight:600;min-height:44px;padding:10px 18px;border-radius:12px;border:0;background:var(--aub);color:#fff;cursor:pointer}
+.gold{background:var(--gold);color:var(--aub)}.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+section{padding:60px 0}.lil{background:var(--lilac)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 36px;margin-top:26px}
+.why p{margin-top:6px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:52px 36px;margin-top:34px}
+.pair{display:grid;grid-template-columns:minmax(0,3.46fr) minmax(0,1fr);gap:8px;padding:0;background:none;border-radius:10px;width:100%;margin-bottom:16px}
+.pair img{border-radius:10px;border:1px solid #e3d3da}
+article p{margin-top:8px}article .bar{margin:14px 0 0}.pts{font-weight:600;font-size:14px;color:#8a2f52}
+.warn{background:var(--aub);color:#fff}.warn li{margin:10px 0;max-width:70ch}.warn p{margin-top:12px}
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#2c0818;color:#fff}
+dialog::backdrop{background:#2c0818}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px}.top strong{margin-right:auto}
+.top button{background:#6b2747}.top button[aria-pressed=true]{background:var(--gold);color:var(--aub)}
+.stage{height:calc(100dvh - 66px);display:flex;justify-content:center}iframe{border:0;background:#fff;width:100%;height:100%}iframe.ph{width:min(100%,390px)}
+@media(max-width:640px){.v{grid-template-columns:minmax(0,120px) minmax(0,1fr) 28px;font-size:15px}section{padding:44px 0}}
+</style></head><body>
+<header><div class="w"><h1>René's mock, with a street in it</h1>
+<p>Nine designers pitched a House'up landing page. This is the combination of the strongest ideas. It is a mock to react to, not finished code.</p>
+<div class="bar"><button class="gold" data-open="10-final">Open the final design</button><button class="ghost" data-open="10-final" data-ph>Open it at phone width</button></div>
+<div class="hero"><img src="shots/10-final-d.jpg" alt="First screen of the final design on desktop"><img src="shots/10-final-m.jpg" alt="First screen of the final design on a phone"></div></div></header>
+<section><div class="w"><h2>What went into it</h2><div class="why">
+<div><h3>From the client's mock</h3><p>The order of the page, two equal buttons, the check for your neighbourhood, "Zo werkt matchen", and the gold and lilac cards.</p></div>
+<div><h3>From the street story</h3><p>The headline and the street with "nog geen bord". It explains "before the sale" without needing any numbers. Ans and Sam now tell the three steps.</p></div>
+<div><h3>From owner first</h3><p>One pin is one seeker. Even one looks worth having, and an empty street gets an honest answer.</p></div>
+<div><h3>From calm and in control</h3><p>Three zones that say when your address is visible and when people can send you a message.</p></div></div></div></section>
+<section><div class="w"><h2>The nine pitches</h2><div class="g" id="g"></div></div></section>
+<dialog id="dlg" aria-label="Design preview"><div class="top"><strong id="nm"></strong><button id="bd">Desktop</button><button id="bp">Phone</button><button id="bx">Close</button></div><div class="stage"><iframe id="fr" title="Design preview"></iframe></div></dialog>
+<script>{
+const D=[
+["1-mock-perfected","René's mock, perfected","The mock's structure, but the match picture answers to what you fill in.","The quickest first screen to use on a phone."],
+["2-owner-first","Owner first","The page is a house, and \"Wie zoekt jouw huis?\" is its front.","Makes one single seeker feel like good news."],
+["3-living-map","Living map","Put yourself on the map and see who was already there.","Shows both directions at a glance."],
+["4-two-doors","Two doors","A gold door, an aubergine door, and a pink one for people who are both.","The clearest \"this is for me\"."],
+["5-matchmaking","Matchmaking","Swap example cards of people and homes and see what fits.","The most memorable line: \"Mens zoekt huis, huis zoekt mens\"."],
+["6-street-story","Street story","One street, from morning to evening, before there is a sign.","Explains the idea in five seconds."],
+["7-conversation","Conversation","A few taps build one sentence about you and end in one next step.","People who are both get an equal place."],
+["8-calm-control","Calm and in control","A scale from \"ik denk er alleen over na\" to \"te koop\".","The most honest about address and messages."],
+["9-moving-chain","Moving chain","Everyone waits for each other, until you take a small step.","Names the real problem of the market."]];
+const $=i=>document.getElementById(i),names={"10-final":"Final design"};D.forEach(d=>names[d[0]]=d[1]);
+$('g').innerHTML=D.map(d=>`<article><button class="pair" data-open="${d[0]}" aria-label="Open ${d[1]}"><img width="1280" height="800" src="shots/${d[0]}-d.jpg" alt=""><img width="390" height="844" src="shots/${d[0]}-m.jpg" alt=""></button><h3>${d[1]}</h3><p>${d[2]}</p><p><b>Strongest:</b> ${d[3]}</p><div class="bar"><button data-open="${d[0]}">Open</button><button class="ghost" data-open="${d[0]}" data-ph>Phone width</button></div></article>`).join('');
+const w=p=>{$('fr').className=p?'ph':'';$('bp').setAttribute('aria-pressed',p);$('bd').setAttribute('aria-pressed',!p)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;$('nm').textContent=names[b.dataset.open];$('fr').src=`designs/${b.dataset.open}/index.html`;w('ph' in b.dataset);$('dlg').showModal()});
+$('bp').onclick=()=>w(true);$('bd').onclick=()=>w(false);$('bx').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',()=>$('fr').removeAttribute('src'));
+}</script></body></html>

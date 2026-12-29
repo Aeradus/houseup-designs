@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>House'up, matchmaking voor woningen</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--aub:#4D0E2A;--aub2:#5E1234;--gold:#E8B810;--orange:#E98B2A;--pink:#C44D74;--cream:#F8F1E7;--lilac:#F3E8ED;--yellow:#FDF3D0;--goldbg:linear-gradient(135deg,#E8B810 10%,#E98B2A);--aubbg:linear-gradient(135deg,#5E1234,#4D0E2A 70%)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:400 17px/1.55 Nunito,sans-serif;color:var(--aub);background:var(--cream);-webkit-text-size-adjust:100%}
+h1,h2,h3,.btn,.logo,.strip,.both{font-family:Poppins,sans-serif;line-height:1.15;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--aub);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+h1:focus{outline:none;box-shadow:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border:0;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;background:var(--aub);color:#fff}
+.btn.g{background:var(--goldbg);color:var(--aub)}
+.btn:hover{filter:brightness(1.1)}
+
+header{background:#3A0A20;color:#fff;display:flex;align-items:center;gap:20px;height:64px;padding:0 32px}
+.logo{display:flex;align-items:center;font-weight:700;font-size:21px;text-decoration:none}
+.logo img{width:42px;height:42px;margin-left:-10px}
+.logo i{color:var(--gold);font-style:normal}
+.tag{color:#EBD9E1;font-size:16px}
+header nav{margin-left:auto;display:flex;gap:24px;font-weight:700}
+header nav a{text-decoration:none;padding:10px 0}
+header nav a:hover{text-decoration:underline}
+
+/* ---------- twee deuren ---------- */
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 64px);min-height:640px;max-height:860px;overflow:hidden}
+.half{position:relative}
+.half.z{background:var(--goldbg)}
+.half.e{background:var(--aubbg);color:#fff}
+.hero h1{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero h1 span{position:absolute;top:52px;font-size:clamp(34px,3.65vw,54px);letter-spacing:-.02em;white-space:nowrap}
+.hero h1 .a{right:calc(50% + 14px)}
+.hero h1 .b{left:calc(50% + 14px);color:#fff}
+.half .copy{position:absolute;top:50%;transform:translateY(-32%);width:calc(100% - 424px);max-width:290px}
+.z .copy{right:392px}.e .copy{left:392px}
+.copy p{font-size:20px;line-height:1.45;margin-bottom:22px;font-weight:600}
+.copy small{display:block;margin-top:14px;font-size:15px;font-weight:700}
+.copy .btn{white-space:nowrap}
+.half>.door{position:absolute;bottom:0;width:250px;height:min(76%,580px)}
+.z>.door{right:104px}.e>.door{left:104px}
+
+.door{--a:58deg;display:block;perspective:900px;border-radius:125px 125px 0 0;box-shadow:0 0 0 12px var(--fr,#fff3)}
+.door .in{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.door .in svg{width:100%;height:100%;display:block}
+.door .leaf{position:absolute;inset:0;border-radius:inherit;transform-origin:left;transform:rotateY(var(--a));transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+.door.r .leaf{transform-origin:right;transform:rotateY(calc(var(--a)*-1))}
+.half .door:hover,.half:has(.btn:hover) .door{--a:74deg}
+.leaf{background:var(--yellow);box-shadow:inset 0 0 0 3px #4d0e2a26}
+.e .leaf,.lil .leaf{background:var(--lilac)}
+.leaf b{position:absolute;left:17%;right:17%;border:3px solid #4d0e2a40;border-radius:8px}
+.leaf b:nth-child(1){top:12%;height:30%;border-radius:90px 90px 8px 8px;background:#4d0e2a14}
+.leaf b:nth-child(2){top:59%;height:29%}
+.leaf i{position:absolute;top:49%;left:32%;right:32%;height:4%;background:var(--aub);border-radius:4px}
+.leaf u{position:absolute;top:50%;right:6%;width:8%;aspect-ratio:1;border-radius:50%;background:var(--aub)}
+.r .leaf u{right:auto;left:6%}
+
+.both{position:absolute;z-index:3;left:50%;bottom:0;width:136px;height:250px;transform:translateX(-50%);background:var(--pink);color:#fff;border-radius:68px 68px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 0 0 8px var(--cream);transition:height .3s}
+.both:hover{height:268px}
+.both small{font:700 15px/1.3 Nunito;padding:0 10px}
+.both:focus-visible{outline-offset:-10px;outline-color:#fff}
+
+/* ---------- ongekozen: de gang ---------- */
+.hall{background:linear-gradient(90deg,var(--yellow) 50%,var(--lilac) 50%);position:relative;padding:72px 0 0}
+.hall:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:8px;margin-left:-4px;background:var(--cream)}
+.hall h2{position:relative;width:max-content;max-width:calc(100% - 40px);margin:0 auto 26px;background:var(--cream);padding:16px 30px;border-radius:18px;font-size:32px;text-align:center}
+.pair{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:1080px;margin:auto}
+.pair div{padding:34px 88px 34px 24px;display:flex;gap:18px;flex-direction:row-reverse;text-align:right}
+.pair div+div{padding:34px 24px 34px 88px;flex-direction:row;text-align:left}
+.pair svg,.steps svg{flex:none;width:60px;height:60px}
+.pair p{font-size:19px;line-height:1.4;font-weight:600}
+.pair h3{position:absolute;z-index:1;left:50%;top:44px;transform:translateX(-50%);background:var(--aub);color:#fff;padding:9px 14px;border-radius:99px;font-size:15px;white-space:nowrap}
+.meet{background:var(--pink);color:#fff;text-align:center;padding:72px 24px;position:relative;margin-top:44px}
+.meet h2{all:unset;display:block;font:700 40px/1.15 Poppins;margin-bottom:14px}
+.meet p{font-size:20px;font-weight:700;max-width:640px;margin:auto}
+.after{max-width:1080px;margin:auto;padding:72px 24px;display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+h2{font-size:32px;letter-spacing:-.01em}
+.after p+p{margin-top:14px}
+.again{display:grid;grid-template-columns:1fr 1fr}
+.again a{padding:44px 32px;text-decoration:none;font:700 24px/1.2 Poppins;background:var(--goldbg);text-align:right}
+.again a+a{background:var(--aubbg);color:#fff;text-align:left}
+.again a:hover{text-decoration:underline}
+.again a:focus-visible{outline-offset:-8px}
+.again .p{grid-column:1/-1;background:var(--pink);color:#fff;text-align:center;padding:20px;font-size:18px}
+
+/* ---------- binnen ---------- */
+.stage{display:grid}
+.stage[data-s=zoeker]{grid-template-columns:minmax(0,1fr) 76px;background:linear-gradient(to left,var(--aub) 76px,transparent 0)}
+.stage[data-s=eigenaar]{grid-template-columns:76px minmax(0,1fr);background:linear-gradient(to right,var(--gold) 76px,transparent 0)}
+.strip{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;gap:14px;writing-mode:vertical-rl;text-decoration:none;font-weight:700;font-size:18px;z-index:5}
+.strip svg{width:34px;height:46px;flex:none}
+.strip.e{background:var(--aubbg);color:#fff;grid-column:2;grid-row:1}
+.strip.z{background:linear-gradient(to top,var(--gold) 20%,var(--orange),var(--gold) 90%);grid-column:1;grid-row:1;transform:rotate(180deg)}
+.strip.z svg{transform:rotate(180deg)}
+.strip:hover{text-decoration:underline}
+.strip:focus-visible{outline-offset:-8px;outline-color:var(--pink)}
+.room{min-width:0}
+.top{padding:56px 48px 64px;min-height:560px}
+.z>.top,.top.z{background:var(--goldbg)}
+.top.e{background:var(--aubbg);color:#fff}
+.top.e :focus-visible,.half.e :focus-visible{outline-color:var(--gold);box-shadow:none}
+.top .w{max-width:1040px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.top h1{font-size:clamp(33px,4.2vw,54px);letter-spacing:-.02em;margin-bottom:18px}
+.top .lead{font-size:20px;font-weight:600;margin-bottom:26px;max-width:32em}
+label{display:block;font-weight:800;margin-bottom:8px}
+.slot{display:flex;gap:8px;background:#fff;border-radius:18px;padding:7px}
+.slot input{flex:1;min-width:0;border:0;border-radius:12px;background:#fff;color:var(--aub);font:700 18px Nunito;padding:0 14px;height:52px}
+.slot input::placeholder{color:#7A5566;font-weight:600}
+.try{margin-top:14px;font-size:15px;font-weight:700;display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center}
+.try button{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;min-height:40px;padding:0 2px;cursor:pointer}
+.err{font-weight:800;margin-top:10px}
+.res{background:#fff;color:var(--aub);border-radius:24px;overflow:hidden}
+.res>svg{display:block;width:100%;height:220px}
+.res .t{padding:22px 24px 26px}
+.res h2{font-size:23px;margin-bottom:10px}
+.res p{margin-bottom:14px}
+.res ul{list-style:none;padding:0;margin:0 0 16px}
+.res li{padding:10px 0;border-top:1px solid #4d0e2a22;font-weight:700}
+.vb{display:inline-block;background:var(--yellow);border:1px dashed #8a6a00;color:#5b4500;font-size:14px;font-weight:800;border-radius:8px;padding:2px 9px;margin-bottom:10px}
+.res .btn{width:100%}
+.note{font-weight:700;font-size:15px;margin:12px 0 0!important}
+.sec{padding:72px 48px;max-width:1136px;margin:auto}
+.sec>h2{margin-bottom:12px}
+.sec>p{max-width:38em;font-size:18px}
+.ajar{display:grid;grid-template-columns:250px 1fr;gap:64px;align-items:center;margin-top:36px;background:#fff;border-radius:28px;padding:44px 48px 0;overflow:hidden}
+.ajar .door{position:relative;width:220px;height:340px;margin:0 auto;--fr:#4d0e2a1f}
+.ajar .c{padding-bottom:44px}
+.ajar h3{font-size:27px;margin:20px 0 10px}
+.ajar .out{min-height:150px;font-size:18px}
+.ajar .can{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.can span{border-radius:99px;padding:6px 14px;font-weight:800;font-size:15px;background:var(--yellow)}
+.can .no{background:#EEE9E6;color:#66505a}
+input[type=range]{width:100%;height:44px;accent-color:var(--pink);cursor:pointer}
+.ends{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.steps{list-style:none;padding:0;margin-top:28px;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:60px minmax(0,15em) 1fr;gap:28px;align-items:center;padding:22px 0;border-top:2px solid #4d0e2a1f}
+.steps h3{font-size:20px}
+.qa{border-top:2px solid #4d0e2a1f}
+.qa summary{cursor:pointer;font:700 18px/1.3 Poppins;padding:18px 0;min-height:44px}
+.qa p{padding:0 0 20px 20px;max-width:42em}
+.go{background:var(--aub);color:#fff;text-align:center;padding:64px 24px}
+.go h2{margin-bottom:22px}
+.go p{margin-top:18px;font-weight:700}
+.go p a{color:#fff}
+.zz .go{background:var(--yellow);color:var(--aub)}
+.zz .go p a{color:var(--aub)}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split .top{min-height:0;padding:44px 48px 56px}
+.split .in2{max-width:496px}
+.split .z .in2{margin-left:auto}
+.pinkbar{background:var(--pink);color:#fff;padding:44px 24px;text-align:center}
+.pinkbar h1{font-size:clamp(30px,3.8vw,48px);margin-bottom:10px}
+.pinkbar p{font-size:19px;font-weight:700}
+.split h2{margin-bottom:18px;font-size:28px}
+.split .res{margin-top:22px}
+footer{background:#3A0A20;color:#EBD9E1;padding:40px 32px}
+footer .f{max-width:1136px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-weight:700}
+footer .logo{color:#fff;margin-right:auto}
+footer .f a:not(.logo){padding:8px 0}
+
+@media(max-width:1100px) and (min-width:761px){.half .copy{width:auto;max-width:none;transform:none;top:110px;left:32px!important;right:32px!important}.half>.door{height:42%;width:170px}.hero h1 span{font-size:3.6vw}.copy p{max-width:22em}}
+@media(max-width:760px){
+ body{font-size:16px}
+ header{height:56px;padding:0 20px;gap:8px}
+ .tag{font-size:14px;line-height:1.15;width:7.2em;margin-left:6px}
+ header nav{gap:16px;font-size:15px}
+ header nav .d,.tag:has(~nav #back:not([hidden])){display:none}
+ .pair use{color:#fff}
+ .hero{grid-template:1fr 1fr/1fr;height:calc(100svh - 56px);min-height:680px;max-height:800px}
+ .hero h1 span{font-size:min(7.1vw,30px);left:20px!important;right:auto!important;top:24px}
+ .hero h1 .b{top:calc(50% + 46px)}
+ .half .copy{transform:none;left:20px!important;right:auto!important;top:74px;width:calc(100% - 180px);max-width:none}
+ .e .copy{top:96px!important}
+ .copy p{font-size:17px;line-height:1.38;margin-bottom:16px}
+ .copy .btn{padding:12px 16px;font-size:15px}
+ .copy small{font-size:14px;margin-top:10px}
+ .half>.door{width:122px;height:auto;top:88px;left:auto!important;right:20px!important;border-radius:61px 61px 0 0;--fr:#fff3;box-shadow:0 0 0 7px var(--fr)}
+ .e>.door{top:110px!important}
+ .leaf b{border-width:2px}
+ .both,.both:hover{left:20px;bottom:auto;top:50%;transform:translateY(-50%);width:auto;height:48px;border-radius:99px;flex-direction:row;padding:0 20px;font-size:15px;box-shadow:0 0 0 5px var(--cream)}
+ .both svg{width:22px;height:22px}.both small{display:none}.both .m:after{content:": zoeken én verkopen"}
+ h2,.hall h2{font-size:26px}
+ .hall{padding-top:44px;background:var(--cream)}
+ .hall:before{display:none}
+ .hall h2{padding:0 20px;margin-bottom:28px}
+ .pair{display:block;padding-top:18px;margin-bottom:22px}
+ .pair h3{top:0}
+ .pair div{padding:32px 20px 22px!important;background:var(--yellow);flex-direction:row!important;text-align:left;margin-right:28px;border-radius:0 22px 0 0}
+ .pair div+div{padding:20px!important;background:var(--aub2);color:#fff;margin:0 0 0 28px;border-radius:0 0 0 22px}
+ .pair p{font-size:17px}.pair svg{width:48px;height:48px}
+ .meet{padding:52px 20px;margin-top:36px}.meet h2{font-size:30px}.meet p{font-size:18px}
+ .after{grid-template-columns:1fr;gap:18px;padding:52px 20px}
+ .again{grid-template-columns:1fr}.again a{text-align:left;padding:30px 20px;font-size:22px}.again .p{order:0;text-align:left;font-size:17px}
+ .stage[data-s]{display:block;background:none}
+ .strip,.strip.z{writing-mode:horizontal-tb;height:54px;transform:none;font-size:16px}
+ .strip svg,.strip.z svg{width:22px;height:32px;transform:none}
+ .strip.e{position:fixed;top:auto;bottom:0;left:0;right:0}
+ body:has(.stage[data-s=zoeker]) footer{padding-bottom:86px}
+ .top{padding:36px 20px 40px;min-height:0}
+ .top .w{grid-template-columns:1fr;gap:28px}
+ .top .lead{font-size:18px}
+ .slot .btn{padding:12px 15px;font-size:15px}
+ .res>svg{height:180px}
+ .sec{padding:52px 20px}
+ .ajar{grid-template-columns:1fr;gap:24px;padding:26px 20px 0}
+ .ajar .door{width:150px;height:220px;grid-row:2}
+ .ajar .c{padding:0}.ajar .out{min-height:205px}
+ .steps li{grid-template-columns:48px 1fr;gap:4px 16px}.steps svg{width:48px;height:48px;grid-row:1/3}
+ .split{grid-template-columns:1fr}.split .top{padding:34px 20px 40px}
+ footer{padding:32px 20px}footer .logo{width:100%}
+}
+@media(max-width:360px){.half .copy{width:calc(100% - 150px)}.half>.door{width:100px}.tag{display:none}}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+.half.z,.room.zz>.top,.strip.z,.split .z{view-transition-name:goud}
+.half.e,.room.ee>.top,.strip.e,.split .e{view-transition-name:aubergine}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="pin" viewBox="0 0 60 60"><path d="M30 5c-11 0-19 8-19 19 0 13 19 31 19 31s19-18 19-31C49 13 41 5 30 5z" fill="#E8B810" stroke="#4D0E2A" stroke-width="3"/><circle cx="30" cy="24" r="7" fill="#4D0E2A"/></symbol>
+ <symbol id="huis" viewBox="0 0 60 60"><path d="M7 29 30 8l23 21v24H7z" fill="#5E1234" stroke="#F3E8ED" stroke-width="3" stroke-linejoin="round"/><path d="M24 53V40a6 6 0 0 1 12 0v13z" fill="#F3E8ED"/></symbol>
+ <symbol id="kaart" viewBox="0 0 60 60"><path d="M6 14l16-6 16 6 16-6v38l-16 6-16-6-16 6z" fill="#fff" stroke="#4D0E2A" stroke-width="3" stroke-linejoin="round"/><path d="M22 8v38M38 14v38" stroke="#4D0E2A" stroke-width="2" opacity=".35"/><circle cx="31" cy="28" r="10" fill="#E8B810" opacity=".55"/><circle cx="31" cy="28" r="4" fill="#4D0E2A"/></symbol>
+ <symbol id="volg" viewBox="0 0 60 60"><path d="M30 51S8 38 8 23a11 11 0 0 1 22-4 11 11 0 0 1 22 4c0 15-22 28-22 28z" fill="#C44D74" stroke="#fff" stroke-width="3"/></symbol>
+ <symbol id="praat" viewBox="0 0 60 60"><path d="M6 10h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-9 8v-8H6z" fill="#E8B810"/><path d="M54 24H28a4 4 0 0 0-4 4v14a4 4 0 0 0 4 4h14l8 8v-8h4z" fill="#5E1234" stroke="#F3E8ED" stroke-width="2.5"/></symbol>
+ <symbol id="pen" viewBox="0 0 60 60"><path d="M12 6h28l10 10v38H12z" fill="#fff" stroke="#4D0E2A" stroke-width="3" stroke-linejoin="round"/><path d="M20 22h20M20 30h20" stroke="#4D0E2A" stroke-width="3" opacity=".35"/><path d="M20 45c5-8 7 4 11-2s4 3 9 0" fill="none" stroke="#C44D74" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol id="deur" viewBox="0 0 34 46"><path d="M2 46V17a15 15 0 0 1 30 0v29z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M2 46V17C2 9 8 4 14 3l6 8v35z" fill="currentColor"/></symbol>
+</svg>
+
+<header>
+ <a class="logo" href="#"><img src="../../reference/houseup-h.png" alt="">House<i>'</i>up</a>
+ <span class="tag">matchmaking voor woningen</span>
+ <nav aria-label="Hoofdmenu"><a class="d" href="#ontdekken" data-stub>Ontdekken</a><a href="#deuren" id="back" hidden>Beide deuren</a><a href="#inloggen" data-stub>Inloggen</a></nav>
+</header>
+
+<main>
+<!-- ================= NOG NIET GEKOZEN ================= -->
+<div data-view="">
+ <section class="hero" aria-labelledby="h">
+  <h1 id="h" tabindex="-1"><span class="a">Jij zoekt een huis, </span><span class="b">iemand zoekt het jouwe</span></h1>
+  <div class="half z">
+   <div class="copy"><p>Vind huizen die nog niet te koop staan.</p><a class="btn" href="#zoeker">Ik zoek een woning</a><small>Gratis. Alles mag, niets hoeft.</small></div>
+   <a class="door" href="#zoeker" tabindex="-1" aria-hidden="true"><span class="in"><svg viewBox="0 0 250 500" preserveAspectRatio="xMaxYMax slice"><path fill="#4D0E2A" d="M0 0h250v500H0z"/><circle cx="188" cy="112" r="24" fill="#FDF3D0"/><path d="M0 410h250v90H0z" fill="#7A2A4C"/><path d="M190 500l-22-90h16l66 90z" fill="#F3E8ED" opacity=".55"/><path d="M122 292l58-58 58 58v120H122z" fill="#F3E8ED"/><path d="M112 300l68-68 68 68" fill="none" stroke="#C44D74" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M142 308h28v32h-28zM190 308h28v32h-28z" fill="#E8B810"/><path d="M166 412v-34a14 14 0 0 1 28 0v34z" fill="#5E1234"/></svg></span><span class="leaf"><b></b><b></b><i></i><u></u></span></a>
+  </div>
+  <div class="half e">
+   <div class="copy"><p>Zie wie er in jouw buurt zoekt, zonder account.</p><a class="btn g" href="#eigenaar">Ik heb een woning</a><small>Kijken is nog niet verkopen.</small></div>
+   <a class="door r" href="#eigenaar" tabindex="-1" aria-hidden="true"><span class="in"><svg viewBox="0 0 250 500" preserveAspectRatio="xMinYMax slice"><path fill="#E8B810" d="M0 0h250v500H0z"/><path d="M0 410h250v90H0z" fill="#E98B2A"/><path d="M0 300c60-40 90-10 250-50v160H0z" fill="#F4D55A"/><g fill="#FDF3D0" stroke="#4D0E2A" stroke-width="5"><path d="M44 236c-20 0-34 14-34 34 0 24 34 58 34 58s34-34 34-58c0-20-14-34-34-34z"/><path d="M98 146c-16 0-27 11-27 27 0 19 27 46 27 46s27-27 27-46c0-16-11-27-27-27z"/><path d="M88 318c-24 0-41 17-41 41 0 29 41 70 41 70s41-41 41-70c0-24-17-41-41-41z"/></g><g fill="#4D0E2A"><circle cx="44" cy="270" r="11"/><circle cx="98" cy="173" r="9"/><circle cx="88" cy="359" r="14"/></g></svg></span><span class="leaf"><b></b><b></b><i></i><u></u></span></a>
+  </div>
+  <a class="both" href="#allebei"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="9" fill="#E8B810"/><circle cx="22" cy="17" r="9" fill="#4D0E2A"/><path d="M17 9.500a9 9 0 0 1 0 15 9 9 0 0 1 0-15z" fill="#fff"/></svg><span class="m">Ik doe allebei</span><small>Zoeken én verkopen</small></a>
+ </section>
+
+ <section class="hall" aria-labelledby="hh">
+  <h2 id="hh">Twee deuren, hetzelfde huis</h2>
+  <div class="pair"><h3>Kijken</h3><div><svg aria-hidden="true"><use href="#kaart"/></svg><p>Je typt een plaats en ziet je zoekgebied op de kaart.</p></div><div><svg aria-hidden="true"><use href="#huis"/></svg><p>Je typt je postcode en ziet hoeveel mensen er zoeken.</p></div></div>
+  <div class="pair"><h3>Laten zien</h3><div><svg aria-hidden="true"><use href="#pin"/></svg><p>Je krijgt een gouden pin. Eigenaren in die buurt zien dat er gezocht wordt.</p></div><div><svg aria-hidden="true"><use href="#deur" color="#5E1234"/></svg><p>Je toont je huis zonder het te verkopen. Eerst alleen interesse meten mag.</p></div></div>
+  <div class="pair"><h3>Kennismaken</h3><div><svg aria-hidden="true"><use href="#volg"/></svg><p>Je volgt een huis of zet je op de wachtlijst.</p></div><div><svg aria-hidden="true"><use href="#praat"/></svg><p>Je ziet dat iemand je huis volgt en opent zelf het gesprek.</p></div></div>
+  <div class="meet"><h2>En dan is de muur weg</h2><p>Jullie praten rechtstreeks met elkaar. Over een bezichtiging, een ruil, of gewoon nog even niet.</p></div>
+ </section>
+ <section class="after"><h2>House'up is het begin, niet het eind</h2><div><p>Vinden jullie elkaar? Dan kies je zelf hoe het verder gaat: met een makelaar naar keuze, of samen naar de notaris.</p><p>Heb je al een makelaar? Dan is House'up een extra etalage voor je huis.</p></div></section>
+ <nav class="again" aria-label="Kies je deur"><a href="#zoeker">Ik zoek een woning</a><a href="#eigenaar">Ik heb een woning</a><a class="p" href="#allebei">Ik doe allebei</a></nav>
+</div>
+
+<!-- ================= ZOEKER ================= -->
+<div class="stage" data-s="zoeker" data-view="zoeker" hidden>
+ <div class="room zz">
+  <section class="top z"><div class="w"><div>
+   <h1 tabindex="-1">Wees er vóór het bord in de tuin</h1>
+   <p class="lead">Laat zien waar je wilt wonen. Zo vind je huizen die nog niet te koop staan, en vinden eigenaren jou.</p>
+   <form data-tool="z" novalidate><label for="p1">Waar wil je wonen?</label><div class="slot"><input id="p1" name="q" placeholder="Plaats of postcode" autocomplete="off"><button class="btn">Bekijk</button></div><p class="err" role="alert" hidden></p><div class="try">Probeer <button type="button">Dordrecht</button><button type="button">Roden</button></div></form>
+  </div><div class="res" aria-live="polite"></div></div></section>
+  <section class="sec"><h2>Wat kun je bij welk huis?</h2><p>Een eigenaar bepaalt hoe ver de deur openstaat. Schuif en kijk wat jij dan kunt doen.</p><div class="ajar" data-ajar="z"></div></section>
+  <section class="sec" style="padding-top:0"><h2>Zo kom je binnen</h2><ol class="steps">
+   <li><svg aria-hidden="true"><use href="#pin"/></svg><h3>Zet je gouden pin</h3><p>Teken je zoekgebied en vertel kort wie je bent en wat je zoekt.</p></li>
+   <li><svg aria-hidden="true"><use href="#volg"/></svg><h3>Volg een huis</h3><p>De eigenaar ziet dat er interesse is. Je kunt je ook op de wachtlijst zetten.</p></li>
+   <li><svg aria-hidden="true"><use href="#praat"/></svg><h3>Praat met de eigenaar</h3><p>Rechtstreeks, zonder iemand ertussen.</p></li>
+   <li><svg aria-hidden="true"><use href="#pen"/></svg><h3>Beslis samen</h3><p>Met een makelaar naar keuze of via de notaris. Verder zoeken mag ook.</p></li></ol></section>
+  <section class="sec" style="padding-top:0"><h2>Goed om te weten</h2>
+   <details class="qa" open><summary>Wat ziet een eigenaar van mij?</summary><p>Wie zijn buurt checkt, ziet hoeveel mensen er zoeken, een afgerond budget en hoeveel zoekers openstaan voor woningruil.</p></details>
+   <details class="qa"><summary>Staan er al huizen in mijn plaats?</summary><p>Misschien nog niet. House'up is jong en sommige plaatsen zijn nog stil. Je pin staat er dan wel, voor de eerste eigenaar die komt kijken.</p></details>
+   <details class="qa"><summary>Wat kost het?</summary><p>Een zoekersprofiel maken is gratis.</p></details></section>
+  <section class="go"><h2>Laat zien dat je zoekt</h2><button class="btn g" data-cta>Maak je zoekersprofiel</button><p>Moet je eigen huis dan ook weg? <a href="#allebei">Begin aan beide kanten</a></p></section>
+ </div>
+ <a class="strip e" href="#eigenaar"><svg aria-hidden="true"><use href="#deur"/></svg>Ik heb een woning</a>
+</div>
+
+<!-- ================= EIGENAAR ================= -->
+<div class="stage" data-s="eigenaar" data-view="eigenaar" hidden>
+ <a class="strip z" href="#zoeker"><svg aria-hidden="true"><use href="#deur"/></svg>Ik zoek een woning</a>
+ <div class="room ee" style="grid-column:2;grid-row:1">
+  <section class="top e"><div class="w"><div>
+   <h1 tabindex="-1">Wie zoekt jouw huis?</h1>
+   <p class="lead">Kijk even door het raam. Je hoeft niets te verkopen en je hebt geen account nodig.</p>
+   <form data-tool="e" novalidate><label for="p2">De postcode van je huis</label><div class="slot"><input id="p2" name="q" placeholder="1234 AB" autocomplete="postal-code"><button class="btn g">Kijk wie er zoekt</button></div><p class="err" role="alert" hidden></p><div class="try">Probeer <button type="button">3311 AB</button><button type="button">9301 AA</button></div></form>
+  </div><div class="res" aria-live="polite"></div></div></section>
+  <section class="sec"><h2>Hoe ver zet jij de deur open?</h2><p>Een huis is niet alleen te koop of niet te koop. Jij kiest de stand, en je kunt hem altijd veranderen.</p><div class="ajar" data-ajar="e"></div></section>
+  <section class="sec" style="padding-top:0"><h2>Zo gaat het verder</h2><ol class="steps">
+   <li><svg aria-hidden="true"><use href="#kaart"/></svg><h3>Kijk wie er zoekt</h3><p>Je ziet een aantal, een afgerond budget en wie openstaat voor ruil.</p></li>
+   <li><svg aria-hidden="true"><use href="#huis"/></svg><h3>Zet je huis neer</h3><p>Dat duurt ongeveer 2 minuten. Er komt geen bord in de tuin.</p></li>
+   <li><svg aria-hidden="true"><use href="#praat"/></svg><h3>Zie wie je huis volgt</h3><p>Jij beslist met wie je een gesprek opent.</p></li>
+   <li><svg aria-hidden="true"><use href="#pen"/></svg><h3>Verkoop, ruil, wacht of stop</h3><p>Met een makelaar naar keuze of via de notaris. Stoppen is ook goed.</p></li></ol></section>
+  <section class="sec" style="padding-top:0"><h2>Goed om te weten</h2>
+   <details class="qa" open><summary>Wie ziet mijn adres?</summary><p>Als je alleen kijkt wie er zoekt: niemand. Zet je je huis zichtbaar neer, dan staan straat en huisnummer op de pagina en kan iedereen die zien. Je kunt je huis altijd weer verbergen.</p></details>
+   <details class="qa"><summary>Ik heb al een makelaar, kan dit dan ook?</summary><p>Ja. House'up is dan een extra etalage. Zoekers die je hier vindt, neem je gewoon mee.</p></details>
+   <details class="qa"><summary>Wat kost het?</summary><p>Kijken en je huis neerzetten is gratis.</p></details></section>
+  <section class="go"><h2>Zet de deur op een kier</h2><button class="btn g" data-cta>Zet je huis neer</button><p>Zoek je zelf ook iets anders? <a href="#allebei">Begin aan beide kanten</a></p></section>
+ </div>
+</div>
+
+<!-- ================= ALLEBEI ================= -->
+<div data-view="allebei" hidden>
+ <div class="pinkbar"><h1 tabindex="-1">Zoeken én verkopen, begin aan beide kanten</h1><p>Je hoeft niet te kiezen wie de eerste stap zet.</p></div>
+ <div class="split">
+  <section class="top z"><div class="in2"><h2>Waar je heen wilt</h2><form data-tool="z" novalidate><label for="p3">Waar wil je wonen?</label><div class="slot"><input id="p3" name="q" placeholder="Plaats of postcode" autocomplete="off"><button class="btn">Bekijk</button></div><p class="err" role="alert" hidden></p><div class="try">Probeer <button type="button">Dordrecht</button><button type="button">Roden</button></div></form><div class="res" aria-live="polite"></div></div></section>
+  <section class="top e"><div class="in2"><h2>Waar je nu woont</h2><form data-tool="e" novalidate><label for="p4">De postcode van je huis</label><div class="slot"><input id="p4" name="q" placeholder="1234 AB" autocomplete="postal-code"><button class="btn g">Kijk</button></div><p class="err" role="alert" hidden></p><div class="try">Probeer <button type="button">3311 AB</button><button type="button">9301 AA</button></div></form><div class="res" aria-live="polite"></div></div></section>
+ </div>
+ <section class="sec"><h2>Eén account, twee sleutels</h2><ol class="steps">
+  <li><svg aria-hidden="true"><use href="#deur" color="#5E1234"/></svg><h3>Je huis: 'Wacht op doorstroom'</h3><p>Zo weten zoekers dat jij wel wilt, zodra je zelf iets hebt gevonden.</p></li>
+  <li><svg aria-hidden="true"><use href="#pin"/></svg><h3>Jij: een gouden pin</h3><p>In de buurt waar je heen wilt, zien eigenaren dat er gezocht wordt.</p></li>
+  <li><svg aria-hidden="true"><use href="#praat"/></svg><h3>Samen: misschien wel ruilen</h3><p>Sta je open voor woningruil, dan zet je dat erbij. Soms past het precies.</p></li></ol></section>
+ <section class="go"><h2>Begin met de kant die je het makkelijkst vindt</h2><button class="btn g" data-cta>Maak je account</button><p>De andere kant vul je later aan. <a href="#eigenaar">Toch alleen je huis?</a> <a href="#zoeker">Of alleen zoeken?</a></p></section>
+</div>
+</main>
+<footer><div class="f"><a class="logo" href="#"><img src="../../reference/houseup-h.png" alt="">House<i>'</i>up</a><a href="#zoeker">Voor zoekers</a><a href="#eigenaar">Voor eigenaren</a><a href="#allebei">Voor wie allebei doet</a><a href="#privacy" data-stub>Privacy</a><a href="#contact" data-stub>Contact</a></div></footer>
+
+<script>
+const $$=(s,r=document)=>[...r.querySelectorAll(s)], $=(s,r=document)=>r.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+
+/* De deur zit in de URL: terugknop en campagnelinks (#zoeker, #eigenaar, #allebei) werken vanzelf. */
+const VIEWS=['zoeker','eigenaar','allebei'];
+function show(focus){
+  const h=location.hash.slice(1), v=VIEWS.includes(h)?h:'';
+  $$('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);
+  $('#back').hidden=!v;
+  if(focus){scrollTo(0,0);$(`[data-view="${v}"] h1`).focus({preventScroll:true})}
+}
+addEventListener('hashchange',()=>{
+  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(()=>show(true));
+  else show(true);
+});
+$$('[data-stub]').forEach(a=>a.onclick=e=>e.preventDefault());
+
+/* Kaart */
+function map(pins,house,area){
+  const P=[[140,70],[270,120],[330,52],[90,150]];
+  return `<svg viewBox="0 0 440 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#EFE6DA" d="M0 0h440v220H0z"/><path d="M0 180c90-40 150 30 250 0s120-50 190-20v60H0z" fill="#CFDDE4"/><g stroke="#fff" stroke-width="9" fill="none"><path d="M-5 60c120 30 200-30 450 20M100-5c-10 80 30 120 10 180M300-5c10 70-40 100-20 185M200 30l-8 150"/></g>${area?'<circle cx="215" cy="100" r="78" fill="#E8B810" opacity=".38" stroke="#4D0E2A" stroke-width="2" stroke-dasharray="6 6"/>':''}${P.slice(0,pins).map(([x,y])=>`<use href="#pin" x="${x-23}" y="${y-42}" width="46" height="46"/>`).join('')}${area?'<use href="#pin" x="189" y="52" width="52" height="52"/>':''}${house.map(([x,y])=>`<use href="#huis" x="${x}" y="${y}" width="44" height="44"/>`).join('')}</svg>`;
+}
+/* Voorbeelddata. In het echt: het aantal zoekers bij een locatie, zonder account. */
+function result(kind,q){
+  const vb='<span class="vb">voorbeeld</span>', c=esc(q);
+  if(kind==='z'){
+    if(!q) return map(0,[[130,60],[270,100]],true)+`<div class="t">${vb}<h2>Zo ziet je zoekgebied eruit</h2><p>Jouw gouden pin, en huizen die nog op geen andere site staan.</p></div>`;
+    const full=/^(dordrecht|33\d\d)/i.test(q);
+    return full? map(0,[[130,60],[270,100]],true)+`<div class="t">${vb}<h2>Je zoekgebied: ${c}</h2><ul><li>Benedenwoning met tuin<br><small>Interesse meten</small></li><li>Hoekhuis bij het park<br><small>Wacht op doorstroom</small></li></ul><button class="btn" data-cta>Zet mijn pin in ${c}</button></div>`
+    : map(0,[],true)+`<div class="t">${vb}<h2>Nog geen huizen in ${c}</h2><p>Juist dan helpt je pin. De eerste eigenaar die hier komt kijken, ziet dat er iemand zoekt.</p><button class="btn" data-cta>Zet mijn pin in ${c}</button></div>`;
+  }
+  if(!q) return map(3,[[190,75]])+`<div class="t">${vb}<h2>Zo ziet jouw buurt eruit</h2><p>Jouw huis in het midden. Elke gouden pin is iemand die daar zoekt.</p></div>`;
+  return /^33/.test(q)? map(4,[[190,75]])+`<div class="t">${vb}<h2>4 mensen zoeken rond ${c}</h2><ul><li>Budget rond € 350.000 tot € 425.000</li><li>1 van hen staat open voor woningruil</li></ul><button class="btn" data-cta>Zet mijn huis neer</button></div>`
+  : map(0,[[190,75]])+`<div class="t">${vb}<h2>Nog geen zoekers in jouw buurt</h2><p>Dat zeggen we liever eerlijk. Zet je huis vast op 'Interesse meten', dan vinden de eerste zoekers in ${c} je meteen. Of kijk later nog eens, zonder account.</p><button class="btn" data-cta>Zet mijn huis neer</button></div>`;
+}
+const PC=/^[1-9]\d{3}\s?[a-z]{2}$/i;
+$$('[data-tool]').forEach(f=>{
+  const kind=f.dataset.tool, res=f.parentNode.querySelector('.res')||f.parentNode.nextElementSibling, err=$('.err',f), inp=f.q;
+  res.innerHTML=result(kind,'');
+  f.onsubmit=e=>{e.preventDefault();
+    let q=inp.value.trim();
+    const bad=kind==='e'?!PC.test(q):q.length<2;
+    err.hidden=!bad; inp.setAttribute('aria-invalid',bad);
+    if(bad){err.textContent=kind==='e'?'Vul een postcode in, zoals 3311 AB.':'Vul een plaats of postcode in.';inp.focus();return}
+    q=kind==='e'||PC.test(q)?q.toUpperCase().replace(/^(\d{4})\s*/,'$1 '):q[0].toUpperCase()+q.slice(1);
+    res.innerHTML=result(kind,q);
+    if(innerWidth<761)res.scrollIntoView({block:'nearest'});
+  };
+  $$('.try button',f).forEach(b=>b.onclick=()=>{inp.value=b.textContent;f.requestSubmit()});
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cta]');if(!b||b.nextElementSibling?.className==='note')return;
+  b.insertAdjacentHTML('afterend','<p class="note" role="status">Hier stopt het ontwerp. In het echt maak je nu je account, en gaat wat je invulde mee.</p>')});
+
+/* De deur op een kier: status van een huis */
+const ST=[
+ ['Verborgen',0,'Niemand ziet je huis. Zelf kun je wel blijven kijken wie er zoekt.','De eigenaar houdt de deur nog dicht. Dit huis zie je niet.'],
+ ['Interesse meten',22,'Je bent alleen benieuwd. Zoekers kunnen je huis volgen, maar nog geen bericht sturen.','De eigenaar is benieuwd. Volg het huis, dan weet die dat jij er bent.'],
+ ['Op termijn beschikbaar',38,'Je wilt weg, maar niet morgen. Zoekers kunnen volgen, een bericht sturen nog niet.','Dit huis komt ooit vrij. Volgen kan, een bericht sturen nog niet.'],
+ ['Wacht op doorstroom',52,'Je gaat zodra je zelf iets vindt. Zoekers kunnen je een bericht sturen.','De eigenaar zoekt zelf ook. Misschien heb jij wat die zoekt.'],
+ ['Binnenkort te koop',66,'Het bord komt eraan. Zoekers kunnen je alvast schrijven.','Nu ben je er nog vóór de rest. Stuur gerust een bericht.'],
+ ['Te koop',80,'De deur staat open. Verkoop zelf, of met een makelaar naar keuze.','De deur staat open. Stel je vraag of vraag een bezichtiging aan.']];
+$$('[data-ajar]').forEach(el=>{
+  const e=el.dataset.ajar==='e', id='r'+el.dataset.ajar;
+  el.innerHTML=`<div class="door ${e?'r lil':''}" aria-hidden="true"><span class="in">${$(e?'.half.e .in':'.half.z .in').innerHTML}</span><span class="leaf"><b></b><b></b><i></i><u></u></span></div><div class="c"><label for="${id}">${e?'De stand van jouw huis':'De stand van het huis'}</label><input type="range" id="${id}" min="0" max="5" value="1"><div class="ends"><span>Dicht</span><span>Open</span></div><div class="out" aria-live="polite"></div></div>`;
+  const r=$('input',el), upd=()=>{const s=ST[r.value], v=+r.value;
+    $('.door',el).style.setProperty('--a',s[1]+'deg'); r.setAttribute('aria-valuetext',s[0]);
+    const t=(ok,a)=>`<span class="${ok?'':'no'}">${ok?'✓':'✕'} ${a}</span>`;
+    $('.out',el).innerHTML=`<h3>${s[0]}</h3><p>${s[e?2:3]}</p><div class="can">${t(v>0,'Zichtbaar')}${t(v>0,'Volgen')}${t(v>2,'Bericht sturen')}</div>`};
+  r.oninput=upd; upd();
+});
+show();
+</script>
+</body>
+</html>
